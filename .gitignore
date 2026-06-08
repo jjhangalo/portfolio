@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+ref/about.html
+ref/contact.html
+ref/index.html
+ref/projects.html

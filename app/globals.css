@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #080A0B;
+  --color-surface: #111416;
+  --color-surface-elevated: #171B1E;
+  --color-border-low-contrast: rgba(255, 255, 255, 0.1);
+  --color-text-primary: #F4F2ED;
+  --color-text-secondary: #A7ADB2;
+  --color-text-muted: #6F767D;
+  --color-accent-blue: #4F8CFF;
+  --color-inverse-primary: #0059c6;
+  --color-on-surface-variant: #c2c6d6;
+  --color-primary: #afc6ff;
+  
+  --spacing-grid-margin: 4rem;
+  --spacing-section-gap: 8rem;
+  --spacing-container-max: 1440px;
+  --spacing-grid-gutter: 1rem;
+  
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair-display), ui-serif, Georgia, Cambria, Times New Roman, Times, serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080A0B;
+  --foreground: #F4F2ED;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Blueprint grid background */
+.bg-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(36, 40, 42, 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 40, 42, 0.5) 1px, transparent 1px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Subtle glow for technical feel */
+.tech-glow {
+  box-shadow: 0 0 20px rgba(79, 140, 255, 0.05);
+}
+
+/* Custom typography and utility classes from design */
+@utility font-label-mono-sm {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  line-height: 1.0;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+@utility font-label-mono {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  line-height: 1.0;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@utility font-body-md {
+  font-family: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+@utility font-body-lg {
+  font-family: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+@utility font-headline-lg-mobile {
+  font-family: var(--font-playfair-display), ui-serif, serif;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+@utility font-headline-lg {
+  font-family: var(--font-playfair-display), ui-serif, serif;
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+@utility font-display-xl-mobile {
+  font-family: var(--font-playfair-display), ui-serif, serif;
+  font-size: 48px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+@utility font-display-xl {
+  font-family: var(--font-playfair-display), ui-serif, serif;
+  font-size: 80px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

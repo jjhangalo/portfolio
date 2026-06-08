@@ -3,6 +3,7 @@ import Link from "next/link";
 import { projects } from "@/data/projects";
 import { capabilities } from "@/data/capabilities";
 import { getProjectPreviewUrl } from "@/lib/project-preview";
+import Header from "@/components/layout/Header";
 
 export default function Home() {
   const flashPreviewUrl = getProjectPreviewUrl(projects[0]?.url || "");
@@ -10,23 +11,7 @@ export default function Home() {
   return (
     <div className="bg-background text-text-primary min-h-screen font-body-md bg-grid flex flex-col relative">
       {/* TopNavBar */}
-      <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md dark:bg-background/80 border-b border-border-low-contrast">
-        <div className="flex justify-between items-center px-6 md:px-grid-margin py-6 w-full max-w-container-max mx-auto">
-          <Link href="/" className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tighter text-text-primary dark:text-text-primary">
-            HANGALO
-          </Link>
-          <div className="hidden md:flex items-center gap-8 font-label-mono text-label-mono uppercase">
-            <Link href="/" className="text-primary border-b border-primary pb-1 hover:text-accent-blue transition-all duration-300">Home</Link>
-            <Link href="/projects" className="text-on-surface-variant hover:text-primary hover:text-accent-blue transition-all duration-300">Projects</Link>
-            <Link href="/about" className="text-on-surface-variant hover:text-primary hover:text-accent-blue transition-all duration-300">About</Link>
-            <Link href="/contact" className="text-on-surface-variant hover:text-primary hover:text-accent-blue transition-all duration-300">Contact</Link>
-          </div>
-          {/* Mobile Menu Icon */}
-          <button className="md:hidden text-text-primary">
-            <span className="material-symbols-outlined">menu</span>
-          </button>
-        </div>
-      </nav>
+      <Header />
 
       <main className="flex-grow pt-32">
         {/* Hero Section */}
@@ -120,7 +105,21 @@ export default function Home() {
                           </div>
                           <div className="relative z-10 mt-12 md:mt-0">
                             <span className="inline-flex items-center gap-2 font-label-mono text-label-mono text-text-primary group-hover:text-accent-blue transition-colors uppercase">
-                              View Project <span className="material-symbols-outlined">arrow_forward</span>
+                              View Project{" "}
+                              <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="w-4 h-4 inline-block ml-1"
+                              >
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                              </svg>
                             </span>
                           </div>
                         </div>

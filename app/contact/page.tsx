@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Header from "@/components/layout/Header";
 
 export default function Contact() {
   return (
@@ -8,22 +9,7 @@ export default function Contact() {
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-grid opacity-10 pointer-events-none transform rotate-12 translate-x-1/3 -translate-y-1/4" style={{ maskImage: 'radial-gradient(circle, black 30%, transparent 70%)', WebkitMaskImage: 'radial-gradient(circle, black 30%, transparent 70%)' }}></div>
 
       {/* TopNavBar */}
-      <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border-low-contrast">
-        <div className="flex justify-between items-center px-6 md:px-grid-margin py-6 w-full max-w-container-max mx-auto">
-          <Link href="/" className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tighter text-text-primary">
-            HANGALO
-          </Link>
-          <div className="hidden md:flex items-center gap-8 font-label-mono text-label-mono uppercase">
-            <Link href="/" className="text-on-surface-variant hover:text-primary transition-colors hover:text-accent-blue transition-all duration-300">Home</Link>
-            <Link href="/projects" className="text-on-surface-variant hover:text-primary transition-colors hover:text-accent-blue transition-all duration-300">Projects</Link>
-            <Link href="/about" className="text-on-surface-variant hover:text-primary transition-colors hover:text-accent-blue transition-all duration-300">About</Link>
-            <Link href="/contact" className="text-primary border-b border-primary pb-1 hover:text-accent-blue transition-all duration-300">Contact</Link>
-          </div>
-          <button className="md:hidden text-text-primary">
-            <span className="material-symbols-outlined">menu</span>
-          </button>
-        </div>
-      </nav>
+      <Header />
 
       {/* Main Content */}
       <main className="flex-grow pt-32 md:pt-48 pb-section-gap relative z-10">
@@ -105,7 +91,19 @@ export default function Contact() {
                         <option value="other">Other / Custom Request</option>
                       </select>
                       <div className="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-text-secondary">
-                        <span className="material-symbols-outlined text-sm">expand_more</span>
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="w-4 h-4"
+                        >
+                          <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
                       </div>
                     </div>
                   </div>
@@ -123,7 +121,20 @@ export default function Contact() {
 
                   <button type="submit" className="w-full bg-text-primary text-background px-8 py-4 font-label-mono text-label-mono uppercase hover:bg-accent-blue hover:text-white transition-colors flex justify-center items-center gap-2 group">
                     Send Request
-                    <span className="material-symbols-outlined text-sm transform group-hover:translate-x-1 transition-transform">send</span>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform inline-block ml-1"
+                    >
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
                   </button>
                 </form>
               </div>

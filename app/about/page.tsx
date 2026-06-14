@@ -1,26 +1,12 @@
 import React from "react";
 import Link from "next/link";
+import TopNavigation from "@/components/layout/TopNavigation";
 
 export default function About() {
   return (
     <div className="bg-background text-text-primary antialiased min-h-screen flex flex-col relative" style={{ backgroundImage: 'radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.03) 0%, transparent 50%)' }}>
       {/* TopNavBar */}
-      <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md dark:bg-background/80 border-b border-border-low-contrast">
-        <div className="flex justify-between items-center px-6 md:px-grid-margin py-6 w-full max-w-container-max mx-auto">
-          <Link href="/" className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tighter text-text-primary dark:text-text-primary">
-            HANGALO
-          </Link>
-          <div className="hidden md:flex items-center gap-8 font-label-mono text-label-mono uppercase">
-            <Link href="/" className="text-on-surface-variant hover:text-primary transition-all duration-300">Home</Link>
-            <Link href="/projects" className="text-on-surface-variant hover:text-primary transition-all duration-300">Projects</Link>
-            <Link href="/about" className="text-primary border-b border-primary pb-1 hover:text-accent-blue transition-all duration-300">About</Link>
-            <Link href="/contact" className="text-on-surface-variant hover:text-primary transition-all duration-300">Contact</Link>
-          </div>
-          <button className="md:hidden text-text-primary">
-            <span className="material-symbols-outlined">menu</span>
-          </button>
-        </div>
-      </nav>
+      <TopNavigation activePage="about" />
 
       {/* Main Content */}
       <main className="flex-grow pt-32 pb-section-gap">
@@ -106,7 +92,7 @@ export default function About() {
                   </div>
                   <div className="z-10 flex-grow flex items-center justify-center">
                     <div className="w-24 h-24 border border-border-low-contrast rounded-full flex items-center justify-center tech-glow">
-                      <span className="material-symbols-outlined text-text-secondary text-3xl">fingerprint</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-text-secondary"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M15 13a4 4 0 0 0-5.89-3.26"/><path d="M12 22v-1"/><path d="M12 6a6 6 0 0 0-5.22 8.92"/><path d="M5 19v-2"/><path d="M19 19v-2"/><path d="M19 12a8 8 0 0 0-14.86-4.14"/><path d="M8.7 20c.5-.53 1.1-1.03 1.68-1.5"/></svg>
                     </div>
                   </div>
                   <div className="z-10 border-t border-border-low-contrast pt-4 mt-auto flex justify-between">

@@ -2,27 +2,13 @@ import React from "react";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 import { getProjectPreviewUrl } from "@/lib/project-preview";
+import TopNavigation from "@/components/layout/TopNavigation";
 
 export default function Projects() {
   return (
     <div className="bg-background text-on-surface font-body-md min-h-screen flex flex-col blueprint-bg">
       {/* TopNavBar */}
-      <header className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md dark:bg-background/80 border-b border-border-low-contrast">
-        <div className="flex justify-between items-center px-6 md:px-grid-margin py-6 w-full max-w-container-max mx-auto">
-          <Link href="/" className="font-headline-lg text-headline-lg tracking-tighter text-text-primary dark:text-text-primary">
-            HANGALO
-          </Link>
-          <nav className="hidden md:flex gap-8">
-            <Link href="/" className="font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-accent-blue transition-all duration-300">Home</Link>
-            <Link href="/projects" className="font-label-mono text-label-mono uppercase text-primary border-b border-primary pb-1 opacity-70 transition-opacity">Projects</Link>
-            <Link href="/about" className="font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-accent-blue transition-all duration-300">About</Link>
-            <Link href="/contact" className="font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-accent-blue transition-all duration-300">Contact</Link>
-          </nav>
-          <button className="md:hidden text-text-primary">
-            <span className="material-symbols-outlined">menu</span>
-          </button>
-        </div>
-      </header>
+      <TopNavigation activePage="projects" />
 
       {/* Main Canvas */}
       <main className="flex-grow pt-[120px] pb-section-gap px-4 md:px-grid-margin max-w-container-max mx-auto w-full">
@@ -64,7 +50,7 @@ export default function Projects() {
                       </div>
                       <div className="mt-8">
                         <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-label-mono text-label-mono uppercase text-text-primary border border-border-low-contrast px-6 py-3 hover:border-accent-blue hover:text-accent-blue transition-colors">
-                          View Project <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                          View Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" className="ml-1"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </a>
                       </div>
                     </div>
@@ -109,7 +95,7 @@ export default function Projects() {
                       </div>
                       <div className="mt-8">
                         <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-label-mono text-label-mono uppercase text-text-primary border border-border-low-contrast px-6 py-3 hover:border-accent-blue hover:text-accent-blue transition-colors">
-                          View Project <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                          View Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" className="ml-1"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </a>
                       </div>
                     </div>

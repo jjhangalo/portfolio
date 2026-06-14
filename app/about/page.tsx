@@ -1,12 +1,12 @@
 import React from "react";
 import Link from "next/link";
-import TopNavigation from "@/components/layout/TopNavigation";
+import Header from "@/components/layout/Header";
 
 export default function About() {
   return (
     <div className="bg-background text-text-primary antialiased min-h-screen flex flex-col relative" style={{ backgroundImage: 'radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.03) 0%, transparent 50%)' }}>
       {/* TopNavBar */}
-      <TopNavigation activePage="about" />
+      <Header />
 
       {/* Main Content */}
       <main className="flex-grow pt-32 pb-section-gap">
@@ -92,7 +92,20 @@ export default function About() {
                   </div>
                   <div className="z-10 flex-grow flex items-center justify-center">
                     <div className="w-24 h-24 border border-border-low-contrast rounded-full flex items-center justify-center tech-glow">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-text-secondary"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M15 13a4 4 0 0 0-5.89-3.26"/><path d="M12 22v-1"/><path d="M12 6a6 6 0 0 0-5.22 8.92"/><path d="M5 19v-2"/><path d="M19 19v-2"/><path d="M19 12a8 8 0 0 0-14.86-4.14"/><path d="M8.7 20c.5-.53 1.1-1.03 1.68-1.5"/></svg>
+                      <svg
+                        width="32"
+                        height="32"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="text-text-secondary w-8 h-8"
+                      >
+                        <path d="M12 2a10 10 0 0 0-10 10v1a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2V11a5 5 0 0 1 10 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v3a6 6 0 0 0 12 0v-5A8 8 0 0 0 9.1 4.1" />
+                        <path d="M12 12v1a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2V10a3 3 0 0 0-6 0v4a4 4 0 0 0 8 0V9a7 7 0 0 0-14 0v3a1 1 0 0 0 1 1" />
+                      </svg>
                     </div>
                   </div>
                   <div className="z-10 border-t border-border-low-contrast pt-4 mt-auto flex justify-between">

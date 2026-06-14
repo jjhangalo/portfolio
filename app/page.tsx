@@ -3,7 +3,7 @@ import Link from "next/link";
 import { projects } from "@/data/projects";
 import { capabilities } from "@/data/capabilities";
 import { getProjectPreviewUrl } from "@/lib/project-preview";
-import TopNavigation from "@/components/layout/TopNavigation";
+import Header from "@/components/layout/Header";
 
 export default function Home() {
   const flashPreviewUrl = getProjectPreviewUrl(projects[0]?.url || "");
@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <div className="bg-background text-text-primary min-h-screen font-body-md bg-grid flex flex-col relative">
       {/* TopNavBar */}
-      <TopNavigation activePage="home" />
+      <Header />
 
       <main className="flex-grow pt-32">
         {/* Hero Section */}
@@ -105,7 +105,21 @@ export default function Home() {
                           </div>
                           <div className="relative z-10 mt-12 md:mt-0">
                             <span className="inline-flex items-center gap-2 font-label-mono text-label-mono text-text-primary group-hover:text-accent-blue transition-colors uppercase">
-                              View Project <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                              View Project{" "}
+                              <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="w-4 h-4 inline-block ml-1"
+                              >
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                              </svg>
                             </span>
                           </div>
                         </div>

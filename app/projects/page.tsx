@@ -2,13 +2,13 @@ import React from "react";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 import { getProjectPreviewUrl } from "@/lib/project-preview";
-import TopNavigation from "@/components/layout/TopNavigation";
+import Header from "@/components/layout/Header";
 
 export default function Projects() {
   return (
     <div className="bg-background text-on-surface font-body-md min-h-screen flex flex-col blueprint-bg">
       {/* TopNavBar */}
-      <TopNavigation activePage="projects" />
+      <Header />
 
       {/* Main Canvas */}
       <main className="flex-grow pt-[120px] pb-section-gap px-4 md:px-grid-margin max-w-container-max mx-auto w-full">
@@ -50,7 +50,21 @@ export default function Projects() {
                       </div>
                       <div className="mt-8">
                         <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-label-mono text-label-mono uppercase text-text-primary border border-border-low-contrast px-6 py-3 hover:border-accent-blue hover:text-accent-blue transition-colors">
-                          View Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" className="ml-1"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                          View Project{" "}
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="w-3.5 h-3.5 inline-block ml-1"
+                          >
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                          </svg>
                         </a>
                       </div>
                     </div>
@@ -95,7 +109,21 @@ export default function Projects() {
                       </div>
                       <div className="mt-8">
                         <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-label-mono text-label-mono uppercase text-text-primary border border-border-low-contrast px-6 py-3 hover:border-accent-blue hover:text-accent-blue transition-colors">
-                          View Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" className="ml-1"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                          View Project{" "}
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="w-3.5 h-3.5 inline-block ml-1"
+                          >
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                          </svg>
                         </a>
                       </div>
                     </div>

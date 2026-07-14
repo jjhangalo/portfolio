@@ -1,148 +1,128 @@
-import React from "react";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
+import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import styles from "@/app/interior.module.css";
+
+const trajectory = [
+  {
+    year: "2023 — Present",
+    role: "Independent Systems Architect",
+    context: "Luanda, AO",
+    description: "Designing and implementing business platforms, workflow tools, and commerce infrastructure for institutional clients.",
+  },
+  {
+    year: "2022 — 2023",
+    role: "Lead Software Engineer",
+    context: "Enterprise solutions",
+    description: "Led technical teams moving operational data and processes into modern web architectures.",
+  },
+  {
+    year: "2019 — 2022",
+    role: "Full-Stack Developer",
+    context: "Digital agencies",
+    description: "Built corporate platforms, content integrations, and APIs for retail and education work.",
+  },
+];
+
+const capabilities = [
+  "Product architecture",
+  "Next.js and React",
+  "TypeScript systems",
+  "Relational data models",
+  "API architecture",
+  "System integration",
+  "Workflow automation",
+  "Technical direction",
+];
 
 export default function About() {
   return (
-    <div className="bg-background text-text-primary antialiased min-h-screen flex flex-col relative" style={{ backgroundImage: 'radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.03) 0%, transparent 50%)' }}>
-      {/* TopNavBar */}
+    <div className={styles.page}>
+      <a className={styles.skipLink} href="#main-content">Skip to content</a>
       <Header />
-
-      {/* Main Content */}
-      <main className="flex-grow pt-32 pb-section-gap">
-        <div className="px-6 md:px-grid-margin max-w-container-max mx-auto">
-          <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
-            
-            {/* Left Column - Structural Bio */}
-            <div className="w-full lg:w-1/2 space-y-12">
-              <div className="mb-16">
-                <h1 className="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-text-primary mb-8 leading-tight">
-                  Architecting logic.<br/>Reducing friction.
-                </h1>
-                <p className="font-body-lg text-body-lg text-text-secondary">
-                  I am a software engineer and product architect building systems that give structure to business operations. 
-                  My work focuses on removing friction through clear data models, automated workflows, and robust application architecture.
-                </p>
-              </div>
-
-              {/* Trajectory / Experience Outline */}
-              <div className="space-y-12">
-                <div className="border-t border-border-low-contrast pt-4">
-                  <span className="font-label-mono text-label-mono text-accent-blue block mb-8">PROFESSIONAL TRAJECTORY</span>
-                  
-                  <div className="space-y-12 border-l border-border-low-contrast pl-6 ml-2">
-                    {/* Role 1 */}
-                    <div className="relative">
-                      <div className="absolute -left-[31px] top-1.5 w-3 h-3 bg-accent-blue rounded-full ring-4 ring-background"></div>
-                      <div className="font-label-mono-sm text-label-mono-sm text-text-secondary mb-2 tracking-widest">2023 — PRESENT</div>
-                      <h3 className="font-headline-lg-mobile text-headline-lg-mobile text-text-primary mb-1">Independent Systems Architect</h3>
-                      <div className="font-label-mono-sm text-label-mono-sm text-text-secondary mb-4">LUANDA, AO</div>
-                      <p className="font-body-md text-body-md text-text-secondary">
-                        Designing and implementing bespoke business platforms, B2B workflow tools, and commerce infrastructure for institutional clients.
-                      </p>
-                    </div>
-
-                    {/* Role 2 */}
-                    <div className="relative">
-                      <div className="absolute -left-[31px] top-1.5 w-3 h-3 bg-surface-elevated border border-border-low-contrast rounded-full ring-4 ring-background"></div>
-                      <div className="font-label-mono-sm text-label-mono-sm text-text-secondary mb-2 tracking-widest">2022 — 2023</div>
-                      <h3 className="font-headline-lg-mobile text-headline-lg-mobile text-text-primary mb-1">Lead Software Engineer</h3>
-                      <div className="font-label-mono-sm text-label-mono-sm text-text-secondary mb-4">ENTERPRISE SOLUTIONS</div>
-                      <p className="font-body-md text-body-md text-text-secondary">
-                        Led technical teams in migrating legacy operational data to modern web architectures, significantly reducing processing latency.
-                      </p>
-                    </div>
-
-                    {/* Role 3 */}
-                    <div className="relative">
-                      <div className="absolute -left-[31px] top-1.5 w-3 h-3 bg-surface-elevated border border-border-low-contrast rounded-full ring-4 ring-background"></div>
-                      <div className="font-label-mono-sm text-label-mono-sm text-text-secondary mb-2 tracking-widest">2019 — 2022</div>
-                      <h3 className="font-headline-lg-mobile text-headline-lg-mobile text-text-primary mb-1">Full-Stack Developer</h3>
-                      <div className="font-label-mono-sm text-label-mono-sm text-text-secondary mb-4">DIGITAL AGENCIES</div>
-                      <p className="font-body-md text-body-md text-text-secondary">
-                        Built high-performance corporate platforms, CMS integrations, and robust APIs for retail and education sectors.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="border-t border-border-low-contrast pt-4">
-                  <span className="font-label-mono text-label-mono text-text-secondary block mb-8">CORE COMPETENCIES</span>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-body-md text-body-md text-text-secondary">
-                    <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-accent-blue rounded-none"></span> Next.js / React</li>
-                    <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-text-secondary rounded-none"></span> TypeScript Ecosystem</li>
-                    <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-text-secondary rounded-none"></span> Relational Databases</li>
-                    <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-text-secondary rounded-none"></span> API Architecture</li>
-                    <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-text-secondary rounded-none"></span> System Integration</li>
-                    <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-text-secondary rounded-none"></span> Workflow Automation</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column - Portrait & Context */}
-            <div className="w-full lg:w-1/2">
-              <div className="sticky top-32">
-                {/* Technical Placeholder Panel for Portrait */}
-                <div className="w-full aspect-[3/4] bg-surface border border-border-low-contrast mb-8 p-6 flex flex-col justify-between relative overflow-hidden group">
-                  <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none"></div>
-                  <div className="z-10 flex justify-between">
-                    <span className="font-label-mono text-label-mono text-text-secondary">B. HANGALO</span>
-                    <span className="font-label-mono text-label-mono text-text-secondary">SYS_ARCHITECT</span>
-                  </div>
-                  <div className="z-10 flex-grow flex items-center justify-center">
-                    <div className="w-24 h-24 border border-border-low-contrast rounded-full flex items-center justify-center tech-glow">
-                      <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-text-secondary w-8 h-8"
-                      >
-                        <path d="M12 2a10 10 0 0 0-10 10v1a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2V11a5 5 0 0 1 10 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v3a6 6 0 0 0 12 0v-5A8 8 0 0 0 9.1 4.1" />
-                        <path d="M12 12v1a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2V10a3 3 0 0 0-6 0v4a4 4 0 0 0 8 0V9a7 7 0 0 0-14 0v3a1 1 0 0 0 1 1" />
-                      </svg>
-                    </div>
-                  </div>
-                  <div className="z-10 border-t border-border-low-contrast pt-4 mt-auto flex justify-between">
-                    <span className="font-label-mono text-label-mono text-text-secondary">STATUS: ONLINE</span>
-                    <span className="font-label-mono text-label-mono text-accent-blue">LOC: AO</span>
-                  </div>
-                </div>
-
-                <div className="space-y-6">
-                  <p className="font-body-lg text-body-lg text-text-primary border-l-2 border-accent-blue pl-4">
-                    &ldquo;I believe that code is merely a byproduct. The real deliverable is operational clarity and organizational velocity.&rdquo;
-                  </p>
-                  <div className="pt-4">
-                    <Link href="/contact" className="inline-flex items-center justify-center bg-accent-blue text-white px-8 py-4 font-label-mono text-label-mono uppercase hover:bg-inverse-primary transition-colors w-full sm:w-auto">
-                      Initiate Context
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-
+      <main className={styles.main} id="main-content">
+        <section className={styles.routeHero} aria-labelledby="about-title">
+          <div>
+            <p className={styles.routeEyebrow}>About / How I work</p>
+            <h1 className={`${styles.routeTitle} ${styles.routeTitleWide}`} id="about-title">
+              Architecting logic. Reducing friction.
+            </h1>
           </div>
-        </div>
+          <p className={styles.routeLead}>
+            I am a software engineer and product architect building systems that give structure to business operations.
+          </p>
+        </section>
+
+        <section className={styles.aboutStatement} aria-labelledby="work-title">
+          <div>
+            <p className={styles.sectionLabel}>The work behind the interface</p>
+            <h2 id="work-title">Clarity is the real deliverable.</h2>
+          </div>
+          <p className={styles.aboutBody}>
+            My work focuses on removing friction through clear data models, deliberate workflows, and robust application architecture. The interface matters, but it earns trust only when the system beneath it supports the people doing the work.
+          </p>
+        </section>
+
+        <section className={styles.principles} aria-label="Working principles">
+          <article className={styles.principle}>
+            <span>01</span>
+            <h3>Understand the operation</h3>
+            <p>Start with people, decisions, constraints, and the real sequence of work.</p>
+          </article>
+          <article className={styles.principle}>
+            <span>02</span>
+            <h3>Make complexity legible</h3>
+            <p>Turn scattered rules and data into a model the team can understand and maintain.</p>
+          </article>
+          <article className={styles.principle}>
+            <span>03</span>
+            <h3>Build for continuity</h3>
+            <p>Ship software that can evolve without losing reliability or its operational purpose.</p>
+          </article>
+        </section>
+
+        <section className={styles.experience} aria-labelledby="trajectory-title">
+          <div>
+            <p className={styles.sectionLabel}>Professional trajectory</p>
+            <h2 className={styles.experienceTitle} id="trajectory-title">Built through delivery.</h2>
+          </div>
+          <div className={styles.timeline}>
+            {trajectory.map((item) => (
+              <article className={styles.timelineRow} key={item.year}>
+                <span className={styles.timelineYear}>{item.year}</span>
+                <div className={styles.timelineRole}>
+                  <h3>{item.role}</h3>
+                  <span>{item.context}</span>
+                </div>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.capabilities} aria-labelledby="capabilities-title">
+          <div>
+            <p className={styles.sectionLabel}>Capabilities</p>
+            <h2 className={styles.experienceTitle} id="capabilities-title">From model to release.</h2>
+          </div>
+          <ul className={styles.capabilityList}>
+            {capabilities.map((capability) => <li key={capability}>{capability}</li>)}
+          </ul>
+        </section>
+
+        <section className={styles.closing} aria-labelledby="about-closing-title">
+          <div>
+            <p className={styles.sectionLabel}>Selected availability</p>
+            <h2 id="about-closing-title">Bring me the hard part.</h2>
+            <p>I am available for focused product architecture and software delivery partnerships.</p>
+          </div>
+          <Link className={styles.primaryLink} href="/contact">
+            Talk about a system <ArrowRight aria-hidden="true" size={18} weight="bold" />
+          </Link>
+        </section>
       </main>
-
-      {/* Footer */}
-      <footer className="w-full py-8 border-t border-border-low-contrast bg-background">
-        <div className="flex flex-col md:flex-row justify-between items-center px-6 md:px-grid-margin w-full max-w-container-max mx-auto gap-4">
-          <div className="font-label-mono text-label-mono-sm uppercase tracking-widest text-text-secondary">
-            © 2026 HANGALO. ARCHITECTING DIGITAL STRUCTURES.
-          </div>
-          <div className="flex gap-6 font-label-mono text-label-mono-sm uppercase tracking-widest">
-            <Link href="#" className="text-text-secondary hover:text-accent-blue transition-colors">GitHub</Link>
-            <Link href="#" className="text-text-secondary hover:text-accent-blue transition-colors">LinkedIn</Link>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

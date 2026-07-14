@@ -1,86 +1,130 @@
 "use client";
 
-import React, { useState } from "react";
-import Button from "@/components/ui/Button";
+import { CaretDown, CheckCircle, PaperPlaneTilt } from "@phosphor-icons/react";
+import { FormEvent, useMemo, useState } from "react";
+import styles from "./contact-form.module.css";
+
+const projectTypes = [
+  "Business platform architecture",
+  "Workflow automation",
+  "System integration",
+  "Technical consulting",
+  "Other / custom request",
+];
 
 export default function ContactForm() {
-  const [form, setForm] = useState({ name: "", email: "", organization: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    type: projectTypes[0],
+    context: "",
+  });
+  const [prepared, setPrepared] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
+  const mailto = useMemo(() => {
+    const subject = `Project inquiry — ${form.type}`;
+    const body = [
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      `Project type: ${form.type}`,
+      "",
+      "Project context:",
+      form.context,
+    ].join("\n");
+
+    return `mailto:contact@hangalo.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }, [form]);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setPrepared(true);
   };
 
-  if (submitted) {
+  if (prepared) {
     return (
-      <div className="border border-border-low-contrast bg-surface p-8 max-w-xl mx-auto text-center space-y-4">
-        <span className="font-label-mono text-accent-blue">TRANSMISSION RECEIVED</span>
-        <h3 className="font-headline-lg-mobile text-text-primary">Connection Specification Logged</h3>
-        <p className="font-body-md text-text-secondary">
-          We will review your institutional details and respond within 24 operational hours.
+      <div className={styles.prepared} role="status">
+        <CheckCircle aria-hidden="true" size={34} weight="duotone" />
+        <p className={styles.formEyebrow}>Brief prepared</p>
+        <h3>Your project context is ready.</h3>
+        <p>
+          Open your email app to review and send it to <strong>contact@hangalo.com</strong>. Nothing has been sent automatically.
         </p>
+        <div className={styles.preparedActions}>
+          <a className={styles.submitButton} href={mailto}>
+            Open email draft <PaperPlaneTilt aria-hidden="true" size={18} weight="bold" />
+          </a>
+          <button className={styles.editButton} onClick={() => setPrepared(false)} type="button">
+            Edit the brief
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 max-w-xl mx-auto border border-border-low-contrast bg-surface p-8 relative">
-      {/* Grid overlay */}
-      <div className="absolute inset-0 bg-grid opacity-10 pointer-events-none" />
-      
-      <div className="space-y-2 relative z-10">
-        <label className="block font-label-mono text-text-secondary uppercase">Name</label>
-        <input 
-          type="text" 
+    <form className={styles.form} onSubmit={handleSubmit}>
+      <div className={styles.formHeader}>
+        <p className={styles.formEyebrow}>Project brief</p>
+        <p>All fields are required. Your answers stay in the browser until you choose to open the email draft.</p>
+      </div>
+
+      <div className={styles.fieldGrid}>
+        <div className={styles.field}>
+          <label htmlFor="contact-name">Name</label>
+          <input
+            autoComplete="name"
+            id="contact-name"
+            onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
+            placeholder="Your name"
+            required
+            type="text"
+            value={form.name}
+          />
+        </div>
+        <div className={styles.field}>
+          <label htmlFor="contact-email">Email</label>
+          <input
+            autoComplete="email"
+            id="contact-email"
+            onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
+            placeholder="you@email.com"
+            required
+            type="email"
+            value={form.email}
+          />
+        </div>
+      </div>
+
+      <div className={styles.field}>
+        <label htmlFor="contact-type">Project type</label>
+        <div className={styles.selectWrap}>
+          <select
+            id="contact-type"
+            onChange={(event) => setForm((current) => ({ ...current, type: event.target.value }))}
+            required
+            value={form.type}
+          >
+            {projectTypes.map((type) => <option key={type}>{type}</option>)}
+          </select>
+          <CaretDown aria-hidden="true" size={18} />
+        </div>
+      </div>
+
+      <div className={styles.field}>
+        <label htmlFor="contact-context">Project context</label>
+        <textarea
+          id="contact-context"
+          onChange={(event) => setForm((current) => ({ ...current, context: event.target.value }))}
+          placeholder="What is the operational problem, who is affected, and what needs to improve?"
           required
-          value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
-          className="w-full bg-background border border-border-low-contrast px-4 py-3 text-text-primary focus:outline-none focus:border-accent-blue font-body-md"
-          placeholder="e.g. Bartolomeu Hangalo"
+          rows={8}
+          value={form.context}
         />
       </div>
 
-      <div className="space-y-2 relative z-10">
-        <label className="block font-label-mono text-text-secondary uppercase">Email</label>
-        <input 
-          type="email" 
-          required
-          value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-          className="w-full bg-background border border-border-low-contrast px-4 py-3 text-text-primary focus:outline-none focus:border-accent-blue font-body-md"
-          placeholder="e.g. client@institution.com"
-        />
-      </div>
-
-      <div className="space-y-2 relative z-10">
-        <label className="block font-label-mono text-text-secondary uppercase">Organization</label>
-        <input 
-          type="text"
-          value={form.organization}
-          onChange={(e) => setForm({ ...form, organization: e.target.value })}
-          className="w-full bg-background border border-border-low-contrast px-4 py-3 text-text-primary focus:outline-none focus:border-accent-blue font-body-md"
-          placeholder="e.g. System Infrastructure Inc."
-        />
-      </div>
-
-      <div className="space-y-2 relative z-10">
-        <label className="block font-label-mono text-text-secondary uppercase">Message</label>
-        <textarea 
-          required
-          rows={5}
-          value={form.message}
-          onChange={(e) => setForm({ ...form, message: e.target.value })}
-          className="w-full bg-background border border-border-low-contrast px-4 py-3 text-text-primary focus:outline-none focus:border-accent-blue font-body-md resize-none"
-          placeholder="Describe the institutional workflow or digital infrastructure requirements..."
-        />
-      </div>
-
-      <div className="relative z-10 pt-4">
-        <Button type="submit" variant="primary" className="w-full">
-          Transmit Specification
-        </Button>
-      </div>
+      <button className={styles.submitButton} type="submit">
+        Prepare email brief <PaperPlaneTilt aria-hidden="true" size={18} weight="bold" />
+      </button>
     </form>
   );
 }

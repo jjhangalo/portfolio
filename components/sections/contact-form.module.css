@@ -1,0 +1,200 @@
+.form {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.formHeader {
+  border-bottom: 1px solid var(--portfolio-line);
+  margin-bottom: 0.4rem;
+  padding-bottom: 1.5rem;
+}
+
+.formEyebrow {
+  color: var(--portfolio-lime) !important;
+  font-size: 0.7rem !important;
+  font-weight: 680;
+  letter-spacing: 0.12em;
+  margin: 0 0 0.6rem !important;
+  text-transform: uppercase;
+}
+
+.formHeader > p:last-child {
+  color: var(--portfolio-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.fieldGrid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.field {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.field label {
+  color: var(--portfolio-muted);
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: rgba(7, 6, 12, 0.54);
+  border: 1px solid var(--portfolio-line);
+  border-radius: 0;
+  color: var(--portfolio-cream);
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.95rem 1rem;
+  width: 100%;
+}
+
+.field input,
+.field select {
+  min-height: 3.4rem;
+}
+
+.field textarea {
+  line-height: 1.55;
+  min-height: 12rem;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #777062;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--portfolio-line-strong);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--portfolio-lime);
+  outline: none;
+}
+
+.selectWrap {
+  position: relative;
+}
+
+.selectWrap select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 3rem;
+}
+
+.selectWrap svg {
+  color: var(--portfolio-copper);
+  pointer-events: none;
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.submitButton {
+  align-items: center;
+  background: var(--portfolio-lime);
+  border: 1px solid var(--portfolio-lime);
+  color: #10100c;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  gap: 0.7rem;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.35rem;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.submitButton:hover {
+  background: var(--portfolio-cream);
+  border-color: var(--portfolio-cream);
+}
+
+.prepared {
+  border-bottom: 1px solid var(--portfolio-line-strong);
+  border-top: 1px solid var(--portfolio-line-strong);
+  padding: clamp(2.5rem, 6vw, 5rem) 0;
+}
+
+.prepared > svg {
+  color: var(--portfolio-lime);
+  margin-bottom: 1.5rem;
+}
+
+.prepared h3 {
+  font-family: var(--font-bebas), Impact, sans-serif;
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  font-weight: 400;
+  line-height: 0.9;
+  margin: 0;
+  max-width: 8ch;
+  text-transform: uppercase;
+}
+
+.prepared > p:not(.formEyebrow) {
+  color: var(--portfolio-muted);
+  line-height: 1.6;
+  margin: 1.5rem 0 0;
+  max-width: 34rem;
+}
+
+.prepared strong {
+  color: var(--portfolio-cream);
+}
+
+.preparedActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.editButton {
+  background: transparent;
+  border: 0;
+  color: var(--portfolio-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  padding: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.editButton:hover {
+  color: var(--portfolio-cream);
+}
+
+@media (max-width: 620px) {
+  .fieldGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .submitButton {
+    width: 100%;
+  }
+
+  .preparedActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

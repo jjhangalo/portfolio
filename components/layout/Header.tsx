@@ -1,37 +1,47 @@
 "use client";
 
-import React from "react";
+import { List, X } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { navigationLinks } from "@/data/navigation";
-import MobileNavigation from "./MobileNavigation";
+import styles from "./layout.module.css";
 
 export default function Header() {
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+
+    window.addEventListener("keydown", handleEscape);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md dark:bg-background/80 border-b border-border-low-contrast">
-      <div className="flex justify-between items-center px-6 md:px-grid-margin py-6 w-full max-w-container-max mx-auto">
-        <Link 
-          href="/" 
-          className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tighter text-text-primary dark:text-text-primary hover:text-accent-blue transition-colors"
-        >
-          HANGALO
+    <header className={styles.header}>
+      <div className={styles.headerInner}>
+        <Link className={styles.mark} href="/" aria-label="Bartolomeu Hangalo, home">
+          BH
         </Link>
-        
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8 font-label-mono text-label-mono uppercase">
+
+        <nav className={styles.navigation} aria-label="Primary navigation">
           {navigationLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
-                key={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`${styles.navLink} ${isActive ? styles.navActive : ""}`}
                 href={link.href}
-                className={`transition-all duration-300 ${
-                  isActive
-                    ? "text-primary border-b border-primary pb-1"
-                    : "text-on-surface-variant hover:text-primary hover:text-accent-blue"
-                }`}
+                key={link.href}
               >
                 {link.label}
               </Link>
@@ -39,9 +49,43 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Mobile Navigation Trigger & Panel */}
-        <MobileNavigation />
+        <div className={styles.identity}>
+          <span>Bartolomeu Hangalo</span>
+          <span>Software Engineer &amp; Product Architect</span>
+          <span className={styles.availability}>Available for selected work</span>
+        </div>
+
+        <button
+          aria-controls="mobile-navigation"
+          aria-expanded={isOpen}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          className={styles.menuButton}
+          onClick={() => setIsOpen((current) => !current)}
+          type="button"
+        >
+          {isOpen ? <X aria-hidden="true" size={22} /> : <List aria-hidden="true" size={22} />}
+        </button>
       </div>
+
+      {isOpen ? (
+        <nav className={styles.mobileNavigation} id="mobile-navigation" aria-label="Mobile navigation">
+          {navigationLinks.map((link, index) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                aria-current={isActive ? "page" : undefined}
+                className={isActive ? styles.navActive : undefined}
+                href={link.href}
+                key={link.href}
+                onClick={() => setIsOpen(false)}
+              >
+                {link.label}
+                <span>{String(index + 1).padStart(2, "0")}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      ) : null}
     </header>
   );
 }

@@ -1,31 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #080A0B;
-  --color-surface: #111416;
-  --color-surface-elevated: #171B1E;
-  --color-border-low-contrast: rgba(255, 255, 255, 0.1);
-  --color-text-primary: #F4F2ED;
-  --color-text-secondary: #A7ADB2;
-  --color-text-muted: #6F767D;
-  --color-accent-blue: #4F8CFF;
-  --color-inverse-primary: #0059c6;
-  --color-on-surface-variant: #c2c6d6;
-  --color-primary: #afc6ff;
+  --color-background: #0b0914;
+  --color-surface: #14111e;
+  --color-surface-elevated: #1c1725;
+  --color-border-low-contrast: rgba(241, 232, 209, 0.16);
+  --color-text-primary: #f1e8d1;
+  --color-text-secondary: #bbb29e;
+  --color-text-muted: #817a6b;
+  --color-accent-blue: #c8e315;
+  --color-inverse-primary: #a5bb10;
+  --color-on-surface-variant: #bbb29e;
+  --color-primary: #c8e315;
   
   --spacing-grid-margin: 4rem;
   --spacing-section-gap: 8rem;
   --spacing-container-max: 1440px;
   --spacing-grid-gutter: 1rem;
   
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: var(--font-geist-sans), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair-display), ui-serif, Georgia, Cambria, Times New Roman, Times, serif;
+  --font-serif: var(--font-bebas), Impact, sans-serif;
 }
 
 :root {
-  --background: #080A0B;
-  --foreground: #F4F2ED;
+  --background: #0b0914;
+  --foreground: #f1e8d1;
+  --portfolio-bg: #0b0914;
+  --portfolio-raised: #14111e;
+  --portfolio-cream: #f1e8d1;
+  --portfolio-muted: #bbb29e;
+  --portfolio-lime: #c8e315;
+  --portfolio-copper: #b7774f;
+  --portfolio-line: rgba(241, 232, 209, 0.16);
+  --portfolio-line-strong: rgba(183, 119, 79, 0.58);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 /* Blueprint grid background */
@@ -51,7 +65,7 @@
 
 /* Custom typography and utility classes from design */
 @utility font-label-mono-sm {
-  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-geist-sans), ui-monospace, SFMono-Regular, monospace;
   font-size: 10px;
   line-height: 1.0;
   letter-spacing: 0.1em;
@@ -60,7 +74,7 @@
 }
 
 @utility font-label-mono {
-  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-geist-sans), ui-monospace, SFMono-Regular, monospace;
   font-size: 12px;
   line-height: 1.0;
   letter-spacing: 0.15em;
@@ -83,21 +97,21 @@
 }
 
 @utility font-headline-lg-mobile {
-  font-family: var(--font-playfair-display), ui-serif, serif;
+  font-family: var(--font-bebas), Impact, sans-serif;
   font-size: 32px;
   line-height: 1.2;
   font-weight: 500;
 }
 
 @utility font-headline-lg {
-  font-family: var(--font-playfair-display), ui-serif, serif;
+  font-family: var(--font-bebas), Impact, sans-serif;
   font-size: 42px;
   line-height: 1.2;
   font-weight: 500;
 }
 
 @utility font-display-xl-mobile {
-  font-family: var(--font-playfair-display), ui-serif, serif;
+  font-family: var(--font-bebas), Impact, sans-serif;
   font-size: 48px;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -105,7 +119,7 @@
 }
 
 @utility font-display-xl {
-  font-family: var(--font-playfair-display), ui-serif, serif;
+  font-family: var(--font-bebas), Impact, sans-serif;
   font-size: 80px;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -115,4 +129,22 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  margin: 0;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #c8e315;
+  color: #11100c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

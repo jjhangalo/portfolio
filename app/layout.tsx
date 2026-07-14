@@ -1,25 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Bebas_Neue, Geist } from "next/font/google";
+import { SystemCoreLayer } from "@/components/portfolio/SystemCoreLayer";
 import "./globals.css";
+
+const bebasNeue = Bebas_Neue({
+  variable: "--font-bebas",
+  subsets: ["latin"],
+  weight: "400",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-});
-
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair-display",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Bartolomeu Hangalo — Software Engineer & Architect",
-  description: "Software systems for operational clarity. Designing and building business systems, institutional platforms, workflow tools, and digital infrastructure.",
+  title: "Bartolomeu Hangalo — Software Engineer & Product Architect",
+  description:
+    "Software engineer building clear, reliable operational platforms for institutions, training centers, fashion businesses, and universities.",
 };
 
 export default function RootLayout({
@@ -30,10 +28,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${jetbrainsMono.variable} ${playfairDisplay.variable} dark h-full antialiased`}
+      className={`${bebasNeue.variable} ${geistSans.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full font-body-md selection:bg-accent-blue selection:text-white">
-        {children}
+      <body>
+        <SystemCoreLayer>{children}</SystemCoreLayer>
       </body>
     </html>
   );

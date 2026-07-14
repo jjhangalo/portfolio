@@ -1,0 +1,93 @@
+.shell {
+  background: var(--portfolio-bg);
+  isolation: isolate;
+  min-height: 100%;
+  position: relative;
+}
+
+.canvasLayer {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  transition: clip-path 700ms cubic-bezier(0.2, 0.72, 0.2, 1), opacity 500ms ease;
+  z-index: 0;
+}
+
+.canvasLayer canvas {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.canvasHome {
+  clip-path: inset(5.35rem 0 0 44%);
+  opacity: 1;
+}
+
+.canvasProjects {
+  clip-path: inset(5.35rem 0 0 37%);
+  opacity: 0.68;
+}
+
+.canvasAbout {
+  clip-path: inset(5.35rem 0 0 43%);
+  opacity: 0.42;
+}
+
+.canvasContact {
+  clip-path: inset(5.35rem 0 0 46%);
+  opacity: 0.66;
+}
+
+.content {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.loadingCore {
+  height: 100%;
+  width: 100%;
+}
+
+.staticCore {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+
+@media (max-width: 820px) {
+  .canvasHome {
+    clip-path: inset(43% 0 0 38%);
+    mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.35) 22%, #000 62%);
+    opacity: 0.3;
+  }
+
+  .canvasProjects {
+    clip-path: inset(34% 0 0 30%);
+    mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.4) 22%, #000 60%);
+    opacity: 0.27;
+  }
+
+  .canvasAbout {
+    clip-path: inset(37% 0 0 34%);
+    mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.35) 25%, #000 64%);
+    opacity: 0.2;
+  }
+
+  .canvasContact {
+    clip-path: inset(40% 0 0 32%);
+    mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.4) 24%, #000 62%);
+    opacity: 0.28;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvasLayer {
+    transition: none;
+  }
+}
